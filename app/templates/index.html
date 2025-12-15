@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Document Summarizer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<main class="container">
+    <h1>Drive Document Summarizer</h1>
+    <p>This demo fetches documents from a Google Drive folder, extracts text, summarizes it with OpenAI, and shows the results.</p>
+
+    <form method="post" action="/summaries">
+        <button type="submit">Fetch & Summarize</button>
+        <small>Folder ID is read from <code>GOOGLE_FOLDER_ID</code></small>
+    </form>
+
+    {% if error %}
+        <article style="border-left: 4px solid #c00; padding-left: 1rem; margin-top: 1rem;">
+            <strong>Error:</strong> {{ error }}
+        </article>
+    {% endif %}
+
+    {% if summaries and summaries|length > 0 %}
+        <section style="margin-top: 2rem;">
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Summaries</h3>
+                <a href="/download" role="button" class="secondary">Download CSV</a>
+            </header>
+            <table>
+                <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Summary</th>
+                    <th>Link</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in summaries %}
+                    <tr>
+                        <td>{{ item.filename }}</td>
+                        <td style="white-space: pre-wrap;">{{ item.summary }}</td>
+                        <td><a href="{{ item.link }}" target="_blank">Open in Drive</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    {% endif %}
+</main>
+</body>
+</html>
+
